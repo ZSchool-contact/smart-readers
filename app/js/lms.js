@@ -28,6 +28,59 @@ window.LMS = {
     if (!this.embedded()) return;
     S.completed.forEach(id => this.report(id));
   },
+
+  /* 🆕 21.12.2026 · ההתקדמות שמורה בקמפוס לפי משתמש, לא לפי מחשב.
+     בעלייה החבילה שולחת { type: 'campus-ready', slug } ומחכה עד ms ל-
+     { type: 'campus-progress', slug, learner, units }. מספרי היחידות זהים לקמפוס.
+     אין תשובה (קמפוס ישן, לא מחובר) → ממשיכים עם מה שבדפדפן, כמו קודם.
+     שם, דמות ומטבעות לא נשמרים בקמפוס: במכשיר חדש עוברים שוב את מסך הפתיחה,
+     ואחריו המפה נפתחת עם כל היחידות שהושלמו */
+  SLUG: 'smart-readers',
+  _resolve: null,
+
+  awaitCampus(ms) {
+    if (!this.embedded()) return Promise.resolve();
+    return new Promise(res => {
+      const t = setTimeout(() => { this._resolve = null; res(); }, ms);
+      this._resolve = () => { clearTimeout(t); this._resolve = null; res(); };
+      try { window.parent.postMessage({ type: 'campus-ready', slug: this.SLUG }, '*'); }
+      catch (e) { this._resolve(); }
+    });
+  },
+
+  applyCampus(msg) {
+    const learner = String(msg.learner || '');
+    if (!/^[0-9a-f]{8,64}$/.test(learner)) return;
+    let own = null;
+    try { own = JSON.parse(localStorage.getItem(SAVE_KEY + ':' + learner) || 'null'); } catch (e) {}
+    if (own) {
+      S = Object.assign(structuredClone(DEFAULT_STATE), own);
+    } else if (S.learner && S.learner !== learner) {
+      S = structuredClone(DEFAULT_STATE);           /* לומד אחר על אותו מחשב */
+    } else if (!S.learner) {
+      /* שמירה ישנה בלי בעלים: הלומד הראשון שמתחבר מקבל אותה, והמפתח הישן נמחק */
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    }
+    S.learner = learner;
+    (Array.isArray(msg.units) ? msg.units : []).forEach(id => {
+      if (!MAP_STATIONS.some(s => s.id === id)) return;
+      if (!S.completed.includes(id)) S.completed.push(id);
+      const item = JOURNEY_ITEMS[id];
+      if (item && !S.items.some(it => it.unit === id)) S.items.push({ unit: id, emoji: item.emoji, name: item.name });
+    });
+    saveState();
+  },
+
+  onMessage(e) {
+    if (e.source !== window.parent) return;
+    const d = e.data || {};
+    if (d.type !== 'campus-progress' || d.slug !== this.SLUG) return;
+    this.applyCampus(d);
+    if (this._resolve) { this._resolve(); return; }
+    /* הגיע אחרי שהמפה כבר עלתה: מציירים אותה מחדש */
+    if (S.onboarded && typeof currentUnit !== 'undefined' && !currentUnit) showMap(false);
+    this.syncAll();
+  },
 };
 
-LMS.syncAll();
+window.addEventListener('message', e => LMS.onMessage(e));

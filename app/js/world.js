@@ -521,4 +521,8 @@ function init() {
   else startOnboarding();
 }
 
-document.addEventListener('DOMContentLoaded', () => preloadAssets(init));
+/* 🆕 21.12.2026 · מחכים להתקדמות מהקמפוס (עד 2.5 שנ׳) במקביל לטעינת הנכסים */
+document.addEventListener('DOMContentLoaded', () => {
+  const campus = LMS.awaitCampus(2500);
+  preloadAssets(() => campus.then(() => { LMS.syncAll(); init(); }));
+});

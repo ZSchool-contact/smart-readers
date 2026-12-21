@@ -11,6 +11,7 @@ const DEFAULT_STATE = {
   items: [],                   /* פריטי מסע: [{unit, emoji, name}] */
   words: [],                   /* מילים שנשמרו: [{unit, word}] */
   completed: [],               /* מזהי יחידות שהושלמו */
+  learner: null,               /* מזהה הלומד מהקמפוס (גיבוב, לא ה-id עצמו). null = בלי קמפוס */
   onboarded: false,
   muted: false,
   nikud: false,                /* גלגל הצלה: תצוגת ניקוד */
@@ -18,6 +19,10 @@ const DEFAULT_STATE = {
   dragonPowerTipSeen: false,   /* האם הוצג ההסבר על כוח הדרקון */
   courseCelebrated: false,     /* האם הוצגה חגיגת סיום הקורס */
 };
+
+/* 🆕 21.12.2026 · שמירה לפי משתמש. בקמפוס כל לומד נשמר במפתח משלו (SAVE_KEY:learner),
+   כך שאחים על אותו מחשב לא חולקים התקדמות. בלי קמפוס נשאר המפתח הישן. ראו lms.js */
+function saveKey() { return typeof S !== 'undefined' && S && S.learner ? SAVE_KEY + ':' + S.learner : SAVE_KEY; }
 
 let S = loadState();
 
@@ -30,11 +35,11 @@ function loadState() {
 }
 
 function saveState() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* אין אחסון — ממשיכים בזיכרון */ }
+  try { localStorage.setItem(saveKey(), JSON.stringify(S)); } catch (e) { /* אין אחסון — ממשיכים בזיכרון */ }
 }
 
 function resetState() {
-  localStorage.removeItem(SAVE_KEY);
+  try { localStorage.removeItem(saveKey()); } catch (e) {}
   S = structuredClone(DEFAULT_STATE);
 }
 
