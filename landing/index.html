@@ -244,6 +244,23 @@
   .world-point h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; }
   .world-point p { font-size: 0.95rem; color: var(--brown-soft); }
 
+  /* ── LANDS (8 units) ── */
+  .lands-section { background: var(--cream2); }
+  .lands-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 980px) { .lands-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .lands-grid { gap: 14px; } }
+  .land {
+    background: #fff;
+    border: 2px solid var(--card-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 0 var(--card-border);
+  }
+  .land img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .land figcaption { padding: 14px 16px 18px; }
+  .land strong { display: block; font-family: 'Rubik', sans-serif; font-size: 1.05rem; line-height: 1.3; margin-bottom: 4px; }
+  .land span { display: block; font-size: 0.92rem; line-height: 1.5; color: var(--brown-soft); }
+
   /* ── GAMES GALLERY ── */
   .games-grid {
     display: grid;
@@ -265,7 +282,7 @@
   .game-card:hover { transform: translateY(-5px); box-shadow: 0 11px 0 var(--card-border), 0 18px 34px rgba(92,64,35,0.12); }
 
   .game-card .shot { aspect-ratio: 16/9; overflow: hidden; background: var(--parchment); }
-  .game-card .shot img, .game-card .shot video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .game-card .shot img, .game-card .shot video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .game-card .body { padding: 20px 22px 24px; }
   .game-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
   .game-card p { font-size: 0.93rem; color: var(--brown-soft); }
@@ -554,7 +571,7 @@
   </div>
 
   <div class="hero-frame">
-    <video src="assets/gameplay-1.mp4" autoplay muted loop playsinline controls aria-label="הצצה למשחק קוראים חכמים"></video>
+    <video src="assets/v2/gameplay-hero.mp4" poster="assets/v2/poster.webp" autoplay muted loop playsinline controls aria-label="הצצה למשחק קוראים חכמים"></video>
   </div>
 
   <div class="hero-stats">
@@ -575,7 +592,7 @@
     </div>
     <div class="world-grid">
       <div class="world-shot">
-        <img src="assets/shot-map.png" alt="מפת ההתקדמות של קוראים חכמים: תחנות על שביל מתפתל בעולם ירוק, עם דרקון ורוד וחתלתול">
+        <img src="assets/v2/shot-map.webp" alt="מפת המסע של קוראים חכמים: תשע תחנות על שביל אבן בין נהר, גשרים והרים, עם דרקון ורוד וחתלתול">
       </div>
       <div class="world-points">
         <div class="world-point">
@@ -619,6 +636,51 @@
   </div>
 </section>
 
+<!-- LANDS -->
+<section class="section lands-section" id="lands">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">היחידות</span>
+      <h2>שמונה יחידות, שמונה עולמות</h2>
+      <p>לכל יחידה יש נושא, נוף וסרטון כניסה משלה. בכל תחנה מחכים קטעי קריאה חדשים.</p>
+    </div>
+    <div class="lands-grid">
+      <figure class="land">
+        <img src="assets/v2/world-1.webp" alt="" loading="lazy">
+        <figcaption><strong>בונים עולמות</strong><span>קוראים על משחקי מחשב ועל מה שגורם לנו לנסות שוב</span></figcaption>
+      </figure>
+      <figure class="land">
+        <img src="assets/v2/world-2.webp" alt="" loading="lazy">
+        <figcaption><strong>בעלי חיים מדהימים</strong><span>הברדלס המהיר, הקוף והסוס, וסיפור הזנבות</span></figcaption>
+      </figure>
+      <figure class="land">
+        <img src="assets/v2/world-3.webp" alt="" loading="lazy">
+        <figcaption><strong>שפה שמחברת</strong><span>יונות דואר, טלפון עם סבתא ומכתבים שמחברים אנשים</span></figcaption>
+      </figure>
+      <figure class="land">
+        <img src="assets/v2/world-4.webp" alt="" loading="lazy">
+        <figcaption><strong>ספורט ומאמץ</strong><span>הסוד של האלופה והמרוץ הגדול של יובל</span></figcaption>
+      </figure>
+      <figure class="land">
+        <img src="assets/v2/world-5.webp" alt="" loading="lazy">
+        <figcaption><strong>אוכל מסביב לעולם</strong><span>פסטה, סושי וחומוס: שלוש ארצות, שלושה טעמים</span></figcaption>
+      </figure>
+      <figure class="land">
+        <img src="assets/v2/world-6.webp" alt="" loading="lazy">
+        <figcaption><strong>חלל ומסתורין</strong><span>הירח, האסטרונאוטים והסודות שהטלסקופ מגלה</span></figcaption>
+      </figure>
+      <figure class="land">
+        <img src="assets/v2/world-7.webp" alt="" loading="lazy">
+        <figcaption><strong>חברות ואמון</strong><span>הסיפור של רוני ויעל, ומה שמחזק חברות</span></figcaption>
+      </figure>
+      <figure class="land">
+        <img src="assets/v2/world-8.webp" alt="" loading="lazy">
+        <figcaption><strong>הפרויקט שלי</strong><span>הרפתקה באי של הסודות, ותעודת קורא עצמאי בסוף</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- GAMES -->
 <section class="section" id="games">
   <div class="section-inner">
@@ -629,28 +691,28 @@
     </div>
     <div class="games-grid">
       <div class="game-card">
-        <div class="shot"><img src="assets/shot-reading.png" alt="קטע קריאה מנוקד עם איור של קוף וסוס"></div>
+        <div class="shot"><img src="assets/v2/shot-reading.webp" alt="משפט מנוקד עם איור של קוף תלוי בזנבו וסוס" loading="lazy"></div>
         <div class="body">
           <h3>קריאה עם איורים, עם או בלי ניקוד</h3>
           <p>כל קטע מלווה באיור משלו. גלגל ההצלה מוסיף ניקוד מלא בלחיצה אחת, ומי שכבר מוכן קורא בלי ניקוד.</p>
         </div>
       </div>
       <div class="game-card">
-        <div class="shot"><video src="assets/gameplay-2.mp4" autoplay muted loop playsinline aria-label="משחק מחבואים: מפלצות מציצות ממחילות בדשא עם מילים"></video></div>
+        <div class="shot"><video src="assets/v2/gameplay-mole.mp4" autoplay muted loop playsinline aria-label="משחק מחבואים: מפלצות מציצות ממחילות בדשא עם מילים"></video></div>
         <div class="body">
           <h3>ארקייד מילים בתנועה</h3>
           <p>מפלצות מציצות מהמחילות ונושאות מילים. תופסים רק את מילות המשפחה הנכונה, עם קומבו ומטבעות.</p>
         </div>
       </div>
       <div class="game-card">
-        <div class="shot"><img src="assets/shot-quiz.png" alt="משחק בחירה עם שלוש מפלצות צבעוניות והמילה גלידה"></div>
+        <div class="shot"><img src="assets/v2/shot-feed.webp" alt="שלוש מפלצות צבעוניות מחכות למאכל מהמדינה שלהן: איטליה, יפן וישראל" loading="lazy"></div>
         <div class="body">
           <h3>חידות התאמה והפתעות</h3>
           <p>מאכילים מפלצות בררניות, מתאימים מילים ומגלים תגליות שפה קטנות בדרך.</p>
         </div>
       </div>
       <div class="game-card">
-        <div class="shot"><img src="assets/shot-unit.png" alt="מסך יחידה עם אלף הינשוף, שאלת הבנה ושלוש תיבות אוצר"></div>
+        <div class="shot"><img src="assets/v2/shot-quiz.webp" alt="אלף הינשוף ליד קטע קריאה, שאלת הבנה ושלוש תיבות אוצר" loading="lazy"></div>
         <div class="body">
           <h3>אלף הינשוף מלווה בכל שלב</h3>
           <p>דמות קבועה שמסבירה, מעודדת ורומזת. תיבות אוצר הופכות כל שאלת הבנה לרגע של גילוי.</p>
@@ -670,27 +732,27 @@
     </div>
     <div class="dragon-row">
       <div class="dragon-stage st-0">
-        <img src="assets/dragon-egg.png" alt="ביצת פלא ורודה נוצצת">
+        <img src="assets/v2/dragon-egg.webp" alt="ביצת פלא ורודה נוצצת">
         <span>ביצת פלא</span>
       </div>
       <svg class="dragon-arrow" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
       <div class="dragon-stage st-1">
-        <img src="assets/dragon-hatch.png" alt="דרקון קטן בוקע מהביצה">
+        <img src="assets/v2/dragon-hatch.webp" alt="דרקון קטן בוקע מהביצה">
         <span>בקיע</span>
       </div>
       <svg class="dragon-arrow" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
       <div class="dragon-stage st-2">
-        <img src="assets/dragon-young.png" alt="דרקון צעיר מחזיק ספר">
+        <img src="assets/v2/dragon-young.webp" alt="דרקון צעיר מחזיק ספר">
         <span>צעיר</span>
       </div>
       <svg class="dragon-arrow" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
       <div class="dragon-stage st-3">
-        <img src="assets/dragon-winged.png" alt="דרקון מכונף קורא ספר">
+        <img src="assets/v2/dragon-winged.webp" alt="דרקון מכונף קורא ספר">
         <span>מכונף</span>
       </div>
       <svg class="dragon-arrow" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
       <div class="dragon-stage st-4">
-        <img src="assets/dragon-royal.png" alt="דרקון מלכותי עם כתר, גלימה וערימת ספרים">
+        <img src="assets/v2/dragon-royal.webp" alt="דרקון מלכותי עם כתר, גלימה וערימת ספרים">
         <span>מלכותי</span>
       </div>
     </div>
@@ -769,7 +831,7 @@
       <h2>השקעה חד פעמית, מסע שלם</h2>
     </div>
     <div class="pricing-card">
-      <img src="assets/dragon-royal.png" alt="הדרקון המלכותי" style="height:190px; width:auto; margin:0 auto 18px; display:block;">
+      <img src="assets/v2/dragon-royal.webp" alt="הדרקון המלכותי" style="height:190px; width:auto; margin:0 auto 18px; display:block;">
       <span class="price-badge">גישה מלאה לכל העולם</span>
       <span class="price">99 ₪</span>
       <p class="price-note">תשלום חד פעמי, בלי מנוי ובלי חיובים נוספים</p>
@@ -827,7 +889,7 @@
           האם ההתקדמות נשמרת?
           <span class="faq-arrow"><svg fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
-        <div class="faq-a">כן. המפה, המטבעות, הדרקון וספר המסע נשמרים באותו דפדפן, וממשיכים בדיוק מאיפה שעצרתם.</div>
+        <div class="faq-a">כן. המפה, המטבעות, הדרקון וספר המסע נשמרים באותו דפדפן. היחידות שהושלמו נשמרות גם בחשבון, ולכן הן מחכות לכם גם במחשב אחר.</div>
       </div>
     </div>
   </div>
