@@ -62,6 +62,8 @@ function fitUnitCard() {
   layout.style.transform = '';
   layout.style.marginBottom = '';
   stage.classList.remove('stage-scroll');
+  /* טלפון וטאבלט לאורך: לא מקטינים כלום, גוללים כרגיל. ההקטנה הורידה את הפסקה ל-11 פיקסלים (שני 27.12) */
+  if (window.innerWidth < 1000) { stage.classList.add('stage-scroll'); return; }
   const avail = stage.clientHeight - 14;
   const h = layout.offsetHeight;
   if (h > avail && avail > 100) {
@@ -95,6 +97,16 @@ function revealNext(btn) {
   /* מעבר שני: תמונה שנטענת באיחור מגדילה את הכרטיס אחרי ההתאמה הראשונה */
   setTimeout(bring, 400);
 }
+
+/* במסך שגוללים בו: שלב חדש מתחיל מלמעלה, ושאלה נוספת באותו שלב מתחילה מהכרטיס */
+function toTop(card) {
+  const stage = document.querySelector('.unit-stage');
+  if (!stage) return;
+  stage.scrollTop = 0;
+  if (card && innerWidth < 1000) stage.scrollTop = $card().getBoundingClientRect().top - stage.getBoundingClientRect().top - 6;
+}
+/* בטלפון המקלדת מסתירה את הפסקה, ולכן הילד קורא קודם ונוגע בשדה כשהוא מוכן */
+function focusInput(input) { if (innerWidth >= 1000) input.focus({ preventScroll: true }); }
 
 function startFitObserver() {
   if (fitObserverStarted) return;
@@ -223,6 +235,7 @@ function nextPart() {
   };
   Visuals.stage(part.type);
   renderers[part.type](part);
+  toTop();
   refreshNikud();
   animateGuideBubble();
   fitUnitCard();
@@ -826,7 +839,7 @@ function renderClozeTitle(part) {
     const checkBtn = document.getElementById('btn-cloze-check');
     const nextBtn = document.getElementById('btn-cloze-next');
     const fb = document.getElementById('cloze-feedback');
-    input.focus();
+    focusInput(input);
 
     function check() {
       const typed = normalizeTyped(input.value);
@@ -842,7 +855,7 @@ function renderClozeTitle(part) {
         const last = qi === part.questions.length - 1;
         nextBtn.textContent = last ? 'סיימנו את הפעילות! ⬅' : 'לכותרת הבאה ⬅';
         revealNext(nextBtn);
-        nextBtn.onclick = () => { if (last) nextPart(); else { qi++; renderQuestion(); } };
+        nextBtn.onclick = () => { if (last) nextPart(); else { qi++; renderQuestion(); toTop(true); } };
         refreshNikud();
       } else {
         tries++;
@@ -905,7 +918,7 @@ function renderFamilyExpand(part) {
         ? '' : `נכתבו ${accepted.length} מתוך 2 מילים`;
     }
     updateProgress();
-    input.focus();
+    focusInput(input);
 
     function add() {
       const raw = (input.value || '').trim();
@@ -1004,7 +1017,7 @@ function renderFreeWrite(part) {
     const checkBtn = document.getElementById('btn-fw-check');
     const nextBtn = document.getElementById('btn-fw-next');
     const fb = document.getElementById('fw-feedback');
-    input.focus();
+    focusInput(input);
 
     function check() {
       const raw = input.value.trim();
@@ -1049,7 +1062,7 @@ function renderFreeWrite(part) {
       const last = qi === part.questions.length - 1;
       nextBtn.textContent = last ? 'סיימנו את הפעילות! ⬅' : 'למשימה הבאה ⬅';
       revealNext(nextBtn);
-      nextBtn.onclick = () => { if (last) nextPart(); else { qi++; renderQuestion(); } };
+      nextBtn.onclick = () => { if (last) nextPart(); else { qi++; renderQuestion(); toTop(true); } };
       refreshNikud();
     }
 
@@ -1276,7 +1289,7 @@ function renderMcqSet(part) {
         revealNext(next);
         next.onclick = () => {
           if (last) nextPart();
-          else { qi++; renderQuestion(); }
+          else { qi++; renderQuestion(); toTop(true); }
         };
       } else {
         btn.classList.add('wrong');
@@ -1444,6 +1457,7 @@ function renderSummary(part) {
 
 /* ---------- מסך פרסים ---------- */
 function renderRewards() {
+  toTop();
   Visuals.stage('reward');
   stopPartActivities();
   updateProgress();
